@@ -1,0 +1,1 @@
+window.YargaLeadConfig = { endpoint: '', consentVersion: '' };

@@ -1,11 +1,13 @@
-# ЯРГА — прототипы сайта
+# ЯРГА — сайт и прототип
 
 - [Версия с дизайном](https://expresstilda.github.io/yarga-prototypes/)
-- [v2proto — структура с плейсхолдерами](https://expresstilda.github.io/yarga-prototypes/v2proto/)
+- [Версия с плейсхолдерами](https://expresstilda.github.io/yarga-prototypes/v2proto/)
 - [Заключение по сайту и продвижению](https://expresstilda.github.io/yarga-prototypes/marketing-conclusion/)
-- [Карта пути клиента — CJM](https://expresstilda.github.io/yarga-prototypes/cjm/)
-- [Маркетинговое исследование и план продвижения](https://expresstilda.github.io/yarga-prototypes/market-research/)
+- [Карта пути клиента](https://expresstilda.github.io/yarga-prototypes/cjm/)
+- [Маркетинговое исследование](https://expresstilda.github.io/yarga-prototypes/market-research/)
 
-Статический сайт без сборки. GitHub Pages публикует корень ветки `main`.
-Все страницы, стили, скрипты, изображения и шрифты находятся в репозитории.
-В формах обязательны имя, телефон и отдельное согласие. Сайт готовит заявку в браузере. Посетитель отправляет её в почтовом приложении либо копирует и отправляет в Telegram или MAX.
+Сайт работает на обычном HTTP-сервере. После изменения данных или шаблона каталога запустите `node tools/build-catalog.mjs` и добавьте сгенерированные HTML-файлы в Git. GitHub Pages публикует корень `main`. Страницы предпросмотра помечены `noindex`.
+
+Архив для `yarga.gallery` собирает `python tools/build-release.py ПУТЬ_К_АРХИВУ.zip`. В нём страницы без метки предпросмотра, карта сайта и robots.txt. Служебные материалы и прототип в архив не входят.
+
+Пока `lead-config.js` пуст, формы только проверяют данные в браузере. После проверки серверного обработчика в этом файле задаются его адрес на том же домене и утверждённая версия согласия.

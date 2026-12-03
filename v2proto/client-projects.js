@@ -43,11 +43,18 @@
       photos: [['13-091', 'Рабочее место и полки вокруг окна']]
     },
     {
-      id: 'office-reception', category: 'business', label: 'Бизнесу', title: 'Стойка ресепшн с закруглённым фасадом',
+      id: 'office-kirova', category: 'business', label: 'Бизнесу', title: 'Мебель для офиса на Кирова в Воронеже',
+      lead: 'Изготовили стойку ресепшн, мебель для кухни и обеденной зоны, тумбы и стеллажи для зоны отдыха.',
+      facts: [['Входная зона', 'Стойка со стеклянной лицевой панелью'], ['Кухня и столовая', 'Кухонный ряд и закрытое хранение'], ['Зона отдыха', 'Две мягкие ниши, тумбы, стеллажи и трибуна с подушками']],
+      details: 'На фотографиях один объект. В зоне отдыха обшили ниши мягкими панелями и изготовили мебель по размерам помещения. Для стойки использовали материал Valchromat и стекло.',
+      photos: [['kirova-lounge', 'Зона отдыха с мягкими нишами и стеллажами'], ['kirova-reception', 'Стойка ресепшн у входа'], ['kirova-kitchen', 'Кухня для сотрудников'], ['kirova-tribune', 'Трибуна с подушками']]
+    },
+    {
+      id: 'office-reception', category: 'business', label: 'Бизнесу', title: 'Ресепшн «ЭкоНивы»',
       lead: 'Стойка разделяет входную зону и рабочее пространство. Со стороны сотрудника — столешница, ящики и открытые полки.',
-      facts: [['Изделие', 'Стойка администратора'], ['Фасад', 'Закруглённый внешний угол'], ['Рабочая сторона', 'Полки и выдвижные ящики']],
-      details: 'Общий кадр показывает форму стойки в помещении. На втором фото видно, как устроено место сотрудника за фасадом.',
-      photos: [['10-001', 'Общий вид стойки со стороны входа'], ['10-003', 'Столешница и хранение с рабочей стороны']]
+      facts: [['Изделие', 'Стойка администратора'], ['Фасад', 'Закруглённый внешний угол'], ['Рабочая сторона', 'Полки и выдвижные ящики'], ['Отделка', 'Дубовый шпон']],
+      details: 'Общий кадр показывает форму стойки в помещении. На других фото видно рабочее место за фасадом и стеновую панель с логотипом.',
+      photos: [['10-001', 'Общий вид стойки со стороны входа'], ['10-003', 'Столешница и хранение с рабочей стороны'], ['ekoniva-panel', 'Стеновая панель с логотипом «ЭкоНивы»']]
     },
     {
       id: 'office-kitchen', category: 'business', label: 'Бизнесу', title: 'Кухонная зона и хранение для офиса',
@@ -207,7 +214,7 @@
     document.querySelector('meta[name="description"]')?.setAttribute('content',project.lead);
     const gallery = project.photos.map(([id,alt],index) => `<figure class="work-photo${index===0?' work-photo-main':''}"><button type="button" data-project-photo="${index}" aria-label="Увеличить фото ${esc(alt)}"><img src="${asset(id)}" alt="${esc(alt)}" ${index===0?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="1000" height="750"></button><figcaption>${esc(alt)}</figcaption></figure>`).join('');
     const inquiry = `<button type="button" class="button button-primary" data-fast-inquiry data-fast-category="${project.category}" data-fast-case="${project.id}" data-fast-case-title="${esc(project.title)}">Рассчитать похожую мебель <span aria-hidden="true">↗</span></button>`;
-    const catalogLink = `catalog.html?category=${project.category}`;
+    const catalogLink = wire() ? `catalog.html?category=${project.category}` : `catalog-${project.category}.html`;
     const more = project.category === 'business' ? ['business.html','Мебель для бизнеса'] : Object.hasOwn(budgets,project.category) ? [catalogLink+'#estimate','Сравнить варианты сметы'] : [catalogLink,'Смотреть модели'];
     main.innerHTML = `<section class="container work-page-intro"><nav aria-label="Хлебные крошки"><a href="index.html">Главная</a><span> / </span><a href="projects.html">Работы Ярги</a></nav><p class="eyebrow">${project.label}</p><h1>${esc(project.title)}</h1><p>${esc(project.lead)}</p>${inquiry}</section><section class="container work-page-content" aria-label="Фотографии и детали проекта"><div class="work-photo-grid">${gallery}</div><div class="work-page-details"><h2>Как устроена мебель</h2><dl>${project.facts.map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl><p>${esc(project.details)}</p>${inquiry}<a href="${more[0]}" class="text-button">${more[1]} <span aria-hidden="true">↗</span></a></div></section>`;
     main.addEventListener('click',event => {
@@ -223,7 +230,7 @@
     const page = document.body.dataset.page || 'home';
     const main = document.getElementById('main');
     if (page === 'projects') {renderProjectPage(main); return;}
-    const category = page === 'catalog' ? new URLSearchParams(location.search).get('category') : page;
+    const category = page === 'catalog' ? document.body.dataset.catalogCategory || new URLSearchParams(location.search).get('category') : page;
     if (page === 'catalog' || page === 'business') {
       const priority = projects.filter(project => project.category === category);
       const anchor = page === 'catalog' ? document.querySelector('.catalog-quiz-banner') : null;

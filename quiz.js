@@ -23,7 +23,7 @@
   let state, dialog, previousFocus;
   const isWireframe = () => !!document.querySelector('link[href*="wireframe.css"]');
   const category = () => kinds.find(k=>k[0]===state.category);
-  const steps = () => [...(state.chooseType?[{id:'category',type:'category',title:state.purpose==='design'?'Для какой мебели нужен дизайн-проект?':'Какую мебель вы хотите рассчитать?'}]:[]),...routes[state.category||'kitchens'],{id:'contact',type:'contact',title:state.purpose==='design'?'Заявка на дизайн-проект':'Заявка на расчёт мебели'}];
+  const steps = () => [...(state.chooseType?[{id:'category',type:'category',title:state.purpose==='design'?'Для какой мебели нужен дизайн-проект?':'Какую мебель вы хотите рассчитать?'}]:[]),...routes[state.category||'kitchens'].filter(step=>!(step.id==='style' && state.model && state.answers.style)),{id:'contact',type:'contact',title:state.purpose==='design'?'Заявка на дизайн-проект':'Заявка на расчёт мебели'}];
   function ensureDialog(){
     if(dialog)return;
     dialog=document.createElement('dialog');dialog.className='quiz-dialog';dialog.id='quiz-dialog';dialog.setAttribute('aria-labelledby','quiz-title');
@@ -53,7 +53,7 @@
   }
   function open(kind, modelId, purpose){
     ensureDialog();previousFocus=document.activeElement;
-    const current=kind||(!document.body.classList.contains('home')?new URLSearchParams(location.search).get('category'):null);
+    const current=kind||(!document.body.classList.contains('home')?(document.body.dataset.catalogCategory || new URLSearchParams(location.search).get('category')):null);
     const known=kinds.some(k=>k[0]===current);
     const model = window.YargaCatalogData?.solutions.find(item => item.id === modelId && item.category === current);
     const answers = {};
@@ -115,8 +115,8 @@
   function contactStep(){
     return `<div class="quiz-contact-layout"><div class="quiz-contact">
       <h3>Как с вами связаться</h3>
-      ${window.YargaLeadForm.markup(state.contact)}
-    </div>${summary()}</div>`;
+      ${window.YargaLeadForm.markup(state.contact, { compact:true, choices:summary() })}
+    </div></div>`;
   }
   function render(){
     const list=steps(), step=list[state.index], selected=state.answers[step.id];
@@ -133,6 +133,8 @@
     const form=dialog.querySelector('[data-lead-form]');
     if(form)window.YargaLeadForm.bind(form,{
       files:state.contact.files,
+      context:()=>({ kind:state.purpose==='design'?'design-quiz':'estimate-quiz', category:state.category,
+        model:state.model?.id, answers:state.answers }),
       onPreview:()=>{
         state.contact={};
         state.previewed=true;

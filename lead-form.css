@@ -27,3 +27,10 @@
 .privacy-content h2 { font-size: 25px; line-height: 1.15; margin: 26px 0 10px; }
 .privacy-content p { margin: 0 0 10px; max-width: 68ch; }
 .privacy-content a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+.lead-extras { border: 1px solid var(--line); padding: 8px 11px; }
+.lead-extras > summary { cursor: pointer; min-height: 28px; font-size: 13px; align-content: center; }
+.lead-extras[open] > .lead-fields, .lead-extras[open] > .quiz-summary { margin-top: 8px; }
+.lead-recap { margin-top: 9px; }
+.lead-error { color: var(--red); margin: 8px 0 0; font-size: 13px; }
+.lead-error:empty { display: none; }

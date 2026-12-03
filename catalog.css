@@ -66,3 +66,23 @@
 @media (max-width: 600px) {
   .solution-dialog-layout { display: block; max-height: calc(100svh - 20px); }
 }
+
+.catalog-page:not(.catalog-interactive) :is(.catalog-tags,.catalog-toolbar,[data-catalog-more]) { display: none; }
+.catalog-image-note { margin: -10px 0 22px; }
+.catalog-image-note a, .catalog-model-links a { text-decoration: underline; text-underline-offset: 3px; }
+.catalog-model-links { margin: 28px 0; }
+.catalog-model-links ul { padding-inline-start: 20px; columns: 250px; }
+.solution-card h3 a:hover { color: var(--red); }
+.model-content { margin: 0 0 clamp(42px,8vw,95px); }
+.model-breadcrumbs { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 8px; padding: 26px 0; }
+.model-breadcrumbs a:hover { text-decoration: underline; }
+.model-content .solution-dialog-copy { padding-top: 24px; }
+.model-content .solution-dialog-copy h1 { font-size: clamp(29px,3.8vw,47px); line-height: 1.12; }
+.model-image { margin: 0; display: flex; flex-direction: column; align-self: start; }
+.model-image img { display: block; height: auto; min-height: 0; aspect-ratio: 4/3; }
+.model-image figcaption { padding: 9px 13px; color: var(--muted); font-size: 11px; }
+.model-request .button { margin-top: 12px; }
+.model-page-link { margin-top: 14px; }
+@media (max-width: 700px) { .model-content .solution-dialog-copy { padding-inline: 0; } }
+
+.model-content .model-price-summary { margin: 15px 0 2px; color: var(--ink); }

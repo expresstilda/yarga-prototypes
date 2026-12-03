@@ -277,8 +277,8 @@
 
   document.addEventListener('DOMContentLoaded',() => {
     const page = document.body.dataset.page || 'home';
-    const category = new URLSearchParams(location.search).get('category');
-    const section = page === 'catalog' && Object.hasOwn(window.YargaCatalogData?.sections ?? {}, category) ? category : page;
+    const category = document.body.dataset.catalogCategory || new URLSearchParams(location.search).get('category');
+    const section = (page === 'catalog' || page === 'model') && Object.hasOwn(window.YargaCatalogData?.sections ?? {}, category) ? category : page;
     if (page === 'home') addInstallations();
     if (page !== 'designers') addOffer(section);
   });

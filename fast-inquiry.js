@@ -46,6 +46,7 @@
       model: model?.id || fastModel || '',
       caseId: fastCase || '',
       summary: [modelName, caseName, fastDetail].filter(Boolean).join(' · ') || categoryName,
+      purpose: Object.hasOwn(inquiryCopy, fastPurpose) ? fastPurpose : 'estimate',
       title: details.title,
       description: details.description
     };
@@ -107,7 +108,9 @@
     selection.hidden = !summary;
     const formHost = dialog.querySelector('[data-fast-form]');
     formHost.innerHTML = window.YargaLeadForm.markup();
-    window.YargaLeadForm.bind(formHost.querySelector('[data-lead-form]'));
+    window.YargaLeadForm.bind(formHost.querySelector('[data-lead-form]'), { context: () => ({
+      kind: inquiry.purpose, category: inquiry.category, model: inquiry.model, caseId: inquiry.caseId
+    }) });
 
     dialog.showModal();
     document.body.classList.add('locked');
