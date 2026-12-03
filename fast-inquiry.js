@@ -44,7 +44,9 @@
     return {
       category: categoryName ? categoryId : '',
       model: model?.id || fastModel || '',
+      modelName,
       caseId: fastCase || '',
+      caseTitle: fastCaseTitle || '',
       summary: [modelName, caseName, fastDetail].filter(Boolean).join(' · ') || categoryName,
       purpose: Object.hasOwn(inquiryCopy, fastPurpose) ? fastPurpose : 'estimate',
       title: details.title,
@@ -109,7 +111,8 @@
     const formHost = dialog.querySelector('[data-fast-form]');
     formHost.innerHTML = window.YargaLeadForm.markup();
     window.YargaLeadForm.bind(formHost.querySelector('[data-lead-form]'), { context: () => ({
-      kind: inquiry.purpose, category: inquiry.category, model: inquiry.model, caseId: inquiry.caseId
+      kind: inquiry.purpose, category: inquiry.category, model: inquiry.model, modelName: inquiry.modelName,
+      caseId: inquiry.caseId, caseTitle: inquiry.caseTitle
     }) });
 
     dialog.showModal();

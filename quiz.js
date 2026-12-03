@@ -134,7 +134,7 @@
     if(form)window.YargaLeadForm.bind(form,{
       files:state.contact.files,
       context:()=>({ kind:state.purpose==='design'?'design-quiz':'estimate-quiz', category:state.category,
-        model:state.model?.id, answers:state.answers }),
+        model:state.model?.id, modelName:state.model?.name, answers:state.answers }),
       onPreview:()=>{
         state.contact={};
         state.previewed=true;

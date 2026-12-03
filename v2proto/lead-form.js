@@ -144,7 +144,8 @@
         const body = new FormData(form);
         body.set('name',name.value.trim());
         body.set('phone',normalizePhone(phone.value));
-        if (attachments && !attachments.files.length) body.delete('attachments');
+        body.delete('attachments');
+        for (const file of attachments?.files ?? []) body.append('attachments[]', file, file.name);
         body.set('consent','1');
         body.set('consent_version',config.consentVersion);
         body.set('request_id',attemptId ??= crypto.randomUUID());
