@@ -45,7 +45,7 @@
 }
 .solution-price-link:hover { color: var(--red); }
 .solution-pricing-details { background: var(--soft); padding: 20px; }
-.solution-pricing-details h3 { color: var(--muted); font-size: 11px; font-weight: 500; margin: 0 0 4px; }
+.solution-pricing-details :is(h2,h3) { color: var(--muted); font-size: 11px; font-weight: 500; margin: 0 0 4px; }
 .solution-pricing-details .solution-price-amount { font-size: 23px; margin: 0; }
 .solution-pricing-basis { font-size: 12px; line-height: 1.55; margin: 7px 0 0; }
 .solution-dialog-copy .solution-pricing-terms { margin: 14px 0; }

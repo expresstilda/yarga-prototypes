@@ -14,6 +14,10 @@
       title: 'Предварительный расчёт мебели',
       description: 'Приложите фото, эскиз или план. Примерные размеры и ссылку на понравившуюся мебель можно указать в комментарии.'
     },
+    business: {
+      title: 'Расчёт мебели для вашего объекта',
+      description: 'Приложите план помещения или техническое задание. В комментарии можно указать, какая мебель нужна, сколько изделий требуется и к какому сроку.'
+    },
     'designer-estimate': {
       title: 'Расчёт мебели по проекту',
       description: 'Приложите эскиз, чертежи или техническое задание в PDF или в виде фото. В комментарии можно указать пожелания по материалам и срокам.'
@@ -40,7 +44,8 @@
     const categoryName = Object.hasOwn(categoryNames, categoryId) ? categoryNames[categoryId] : '';
     const modelName = [model?.code, model?.name].filter(Boolean).join(' · ');
     const caseName = fastCaseTitle || fastCase;
-    const details = Object.hasOwn(inquiryCopy, fastPurpose) ? inquiryCopy[fastPurpose] : inquiryCopy.estimate;
+    const purpose = Object.hasOwn(inquiryCopy, fastPurpose) ? fastPurpose : categoryId === 'business' ? 'business' : 'estimate';
+    const details = inquiryCopy[purpose];
     return {
       category: categoryName ? categoryId : '',
       model: model?.id || fastModel || '',
@@ -48,7 +53,7 @@
       caseId: fastCase || '',
       caseTitle: fastCaseTitle || '',
       summary: [modelName, caseName, fastDetail].filter(Boolean).join(' · ') || categoryName,
-      purpose: Object.hasOwn(inquiryCopy, fastPurpose) ? fastPurpose : 'estimate',
+      purpose,
       title: details.title,
       description: details.description
     };

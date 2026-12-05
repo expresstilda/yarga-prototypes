@@ -24,6 +24,28 @@ const {sections, solutions} = context.window.YargaCatalogData;
 const catalog = context.window.YargaCatalog;
 const primaryDomain = 'https://yarga.gallery/';
 const esc = value => String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const sectionDescriptions = {
+  kitchens: 'Кухни по вашим размерам в Москве и области. Сравните прямые, угловые кухни и модели с островом, посмотрите материалы фасадов и цены за погонный метр.',
+  wardrobes: 'Шкафы на заказ в Москве и области. В каталоге есть встроенные и отдельно стоящие модели с разными фасадами, вариантами хранения и ориентировочными ценами.',
+  dressing: 'Гардеробные на заказ в Москве и области. Посмотрите планировки для ниши или отдельной комнаты, варианты полок и ящиков и ориентировочные цены.',
+  living: 'Мебель для гостиной на заказ в Москве и области. Посмотрите ТВ-зоны, тумбы, витрины и стеллажи. В карточках указаны материалы и ориентировочные цены.',
+  hallways: 'Мебель для прихожей на заказ в Москве и области. В каталоге есть шкафы, тумбы и открытые системы хранения с описанием материалов и примерными ценами.',
+  offices: 'Мебель для домашнего кабинета на заказ в Москве и области. Посмотрите рабочие столы, библиотеки и варианты хранения с описанием и ориентировочной ценой.',
+};
+
+function modelDescription(description) {
+  const suffix = ' Смотрите базовую комплектацию и ориентировочную цену.';
+  if (description.length + suffix.length < 115) {
+    return description + ' Изготовим по вашим размерам. В карточке — состав базовой комплектации и ориентировочная цена.';
+  }
+  if (description.length > 127) {
+    const firstSentence = description.match(/^.{42,127}?[.!?](?=\s|$)/)?.[0];
+    return firstSentence === undefined
+      ? description.slice(0, 149).replace(/\s+\S*$/, '') + '…'
+      : (firstSentence.length + suffix.length > 159 ? firstSentence + ' Цена и комплектация.' : firstSentence + suffix);
+  }
+  return description + (description.length + suffix.length <= 159 ? suffix : ' Цена и комплектация.');
+}
 
 async function writePage({path,title,description,image,body,section,model}) {
   const ogImage = new URL('assets/' + image, primaryDomain).href;
@@ -70,7 +92,7 @@ await writePage({
 for (const [section, details] of Object.entries(sections)) {
   await writePage({
     path: 'catalog-'+section+'.html', title: details.title+' в Москве и области — Ярга',
-    description: details.lead, image: details.image, body: catalog.renderPage(section, true), section,
+    description: sectionDescriptions[section], image: details.image, body: catalog.renderPage(section, true), section,
   });
 }
 
@@ -83,7 +105,7 @@ for (const model of solutions) {
   ids.add(model.id);
   await writePage({
     path: 'models/'+model.id+'.html', title: model.name+' — Ярга',
-    description: model.description+' На странице — ориентировочная цена и базовая комплектация.',
+    description: modelDescription(model.description),
     image: model.image, body: catalog.renderModel(model), section: model.category, model,
   });
 }

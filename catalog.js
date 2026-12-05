@@ -47,8 +47,9 @@
   }
   function priceDetails(price, showAmount = true){
     if(!price)return '';
+    const heading = showAmount ? 'h3' : 'h2';
     return `<section class="solution-pricing-details" aria-labelledby="solution-price-heading" tabindex="-1">
-      <h3 id="solution-price-heading">Базовая комплектация</h3>
+      <${heading} id="solution-price-heading">Базовая комплектация</${heading}>
       ${showAmount ? `<p class="solution-price-amount">${priceAmount(price)}</p>` : ''}
       <p class="solution-pricing-basis">${esc(price.basis)}</p>
       <dl class="solution-pricing-terms">
