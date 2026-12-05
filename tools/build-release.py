@@ -8,6 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = 'https://yarga.gallery/'
+CONSENT_VERSION = '2026-12-05'
 PUBLIC_PAGES = {
     'index.html', 'catalog.html', 'about.html', 'business.html', 'designers.html',
     'payment.html', 'delivery.html', 'projects.html', 'requisites.html',
@@ -28,11 +29,15 @@ def production_html(name, html):
     if 'rel="canonical"' not in html:
         url = DOMAIN + ('' if name == 'index.html' else name)
         html = html.replace('</head>', f'<link rel="canonical" href="{url}"></head>')
-    if name == 'personal-data-policy.html':
-        old = 'GitHub Pages обрабатывает технические данные, необходимые для работы хостинга, по своим правилам. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Политика GitHub</a>.'
-        if old not in html:
-            raise ValueError('Уточните описание хостинга в политике перед сборкой')
-        html = html.replace(old, 'Для открытия страниц сервер получает технические сведения о запросе, например IP-адрес и сведения о браузере.')
+    if name.startswith('models/'):
+        # Keep relative URLs in the GitHub Pages build and explicit site URLs here.
+        html = html.replace('<base href="../">', '<base href="/">')
+        html = re.sub(r'(\b(?:href|src)=")(?![a-z][a-z0-9+.-]*:|/|#)([^"\s]+)', r'\1/\2', html)
+    if name in {'personal-data-policy.html', 'personal-data-consent.html'}:
+        html = re.sub(r'<!-- preview -->.*?<!-- /preview -->', '', html, flags=re.DOTALL)
+        html, blocks = re.subn(r'<!-- live (.*?) /live -->', r'\1', html, flags=re.DOTALL)
+        if not blocks:
+            raise ValueError(f'В {name} отсутствует текст для рабочего сайта')
     return html
 
 def sitemap(pages):
@@ -60,6 +65,8 @@ def main():
         for name in files:
             if name.endswith('.html'):
                 archive.writestr(name, production_html(name, (ROOT / name).read_text(encoding='utf-8')))
+            elif name == 'lead-config.js':
+                archive.writestr(name, f"window.YargaLeadConfig = {{ endpoint: '/api/leads.php', consentVersion: '{CONSENT_VERSION}' }};\n")
             else:
                 archive.write(ROOT / name, name)
         archive.writestr('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}sitemap.xml\n')

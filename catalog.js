@@ -71,7 +71,7 @@
     const attrs = `class="solution-picture" aria-label="Подробнее: ${esc(s.name)}"`;
     const pictureLink = wire() ? `<button ${attrs} data-solution="${s.id}">${picture}</button>` : `<a ${attrs} href="${modelHref(s.id)}">${picture}</a>`;
     const title = wire() ? `<button data-solution="${s.id}">${esc(s.name)}</button>` : `<a href="${modelHref(s.id)}">${esc(s.name)}</a>`;
-    return `<article class="solution-card">${pictureLink}<div class="solution-meta"><span>${s.code?esc(s.code)+" · ":""}${s.style}</span><span>${s.type}</span></div><h3>${title}</h3><p class="solution-description">${s.description}</p><div class="solution-bottom">${summary}<div class="solution-card-actions">${fastInquiry('Рассчитать по фото','text-button model-fast-link',s)}<button class="text-button model-quiz-link" data-quiz="${s.category}" data-quiz-model="${esc(s.id)}" aria-label="Рассчитать: ${esc(s.name)}">Ответить на вопросы</button></div></div></article>`;
+    return `<article class="solution-card">${pictureLink}<div class="solution-meta"><span>${s.code?esc(s.code)+" · ":""}${s.style}</span><span>${s.type}</span></div><h3>${title}</h3><p class="solution-description">${s.description}</p><div class="solution-bottom">${summary}<div class="solution-card-actions">${fastInquiry('Рассчитать по фото','text-button model-fast-link',s)}<button class="text-button model-quiz-link" data-quiz="${s.category}" data-quiz-model="${esc(s.id)}" aria-label="Ответить на вопросы: ${esc(s.name)}">Ответить на вопросы</button></div></div></article>`;
   }
   function quizBanner(){
     const s=sections[selected];

@@ -43,6 +43,7 @@
     const recap = choices ? `<details class="lead-extras lead-recap"><summary>Проверить ответы квиза</summary>${choices}</details>` : '';
     return `<form class="lead-form" data-lead-form method="dialog" enctype="multipart/form-data"${callback ? ' aria-label="Заявка на обратный звонок"' : ''}>
       <div data-lead-fields>
+        <input type="hidden" name="website" value="">
         <div class="lead-fields">
           <label>Ваше имя<input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" maxlength="80" value="${esc(contact.name)}" required></label>
           <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" maxlength="32" value="${esc(contact.phone)}" required></label>
@@ -161,6 +162,14 @@
         form.setAttribute('aria-busy','true');
         try {
           const response = await fetch(endpoint,{method:'POST',body,headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(15000)});
+          if (response.status === 413) {
+            error.textContent = 'Файлы слишком большие. Уменьшите их размер или отправьте заявку без файлов.';
+            return;
+          }
+          if (response.status === 429) {
+            error.textContent = 'Слишком много заявок за короткое время. Попробуйте через 10 минут или напишите нам.';
+            return;
+          }
           if (!response.ok) throw new Error('Rejected');
           const result = await response.json();
           if (result.accepted !== true || typeof result.lead_id !== 'string' || !result.lead_id) throw new Error('Missing receipt');
